@@ -21,6 +21,8 @@ This project provides a complete infrastructure-as-code solution for:
     * S3 Gateway Endpoint routes traffic directly to S3 buckets via route table entries, not through a centralized endpoint
     * S3 Gateway Endpoint works through route table entries to direct S3 traffic through AWS backbone
 
+![alt text](images/image-1.png)
+
 ```
 ┌───────────────────────────────────────────────────────────────┐
 │                        AWS Region (ap-southeast-1)            │
@@ -151,6 +153,14 @@ This project provides a complete infrastructure-as-code solution for:
 - Security group restrictions
 
 ## Usage
+For custom ami
+```
+# in amis directory
+packer init .
+packer fmt .
+packer build .
+# in fe-private-instances.tf, fix about custom ami
+```
 
 1. **Deploy Infrastructure**
    ```bash
@@ -166,6 +176,9 @@ This project provides a complete infrastructure-as-code solution for:
    
    # Connect using Session Manager
    aws ssm start-session --target i-1234567890abcdef0
+
+   #ssm-agent status
+   sudo systemctl status amazon-ssm-agent
    ```
 
 ## Prerequisites

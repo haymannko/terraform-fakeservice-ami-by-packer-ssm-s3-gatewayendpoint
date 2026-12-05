@@ -1,13 +1,13 @@
 variable "owner" {
   type        = string
   description = "Owner tag to which the artifacts belong"
-  default     = "sai"
+  default     = "haymann"
 }
 
 variable "aws_region" {
   type        = string
   description = "AWS Region for image"
-  default     = "ap-southeast-1"
+  default     = "ap-northeast-3"
 }
 variable "aws_instance_type" {
   type        = string

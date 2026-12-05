@@ -1,10 +1,10 @@
 data "aws_ami" "fe_private_instance1_ami" {
   # most_recent = true
-  owners = ["967622094243"] # Owned by sai
+  owners = ["730335566159"] # Owned by sai
 
   filter {
     name   = "image-id" # name / image-id
-    values = ["ami-00c36fc30b7def373"]
+    values = ["ami-02e2eb500eef8a2ec"]
   }
 
   filter {
@@ -55,7 +55,7 @@ ping -c 3 8.8.8.8 || echo "No internet connectivity"
 cd /tmp
 
 echo "$(date): Downloading SSM Agent from S3..."
-if wget -v https://s3.ap-southeast-1.amazonaws.com/amazon-ssm-ap-southeast-1/latest/debian_amd64/amazon-ssm-agent.deb; then
+if wget -v https://s3.ap-northeast-3.amazonaws.com/amazon-ssm-ap-northeast-3/latest/debian_amd64/amazon-ssm-agent.deb; then
   echo "$(date): Downloaded SSM Agent successfully"
 
   # Install the SSM Agent package
@@ -160,10 +160,10 @@ data "aws_ami" "fe_private_instance3_ami" {
 
 
 resource "aws_instance" "frontend_private_instance03" {
-  ami                  = data.aws_ami.fe_private_instance3_ami.id
-  instance_type        = var.fe_instance_type
-  subnet_id            = aws_subnet.frontend_private_subnet03.id
-  iam_instance_profile = aws_iam_instance_profile.session_manager_profile.name
+  ami                    = data.aws_ami.fe_private_instance3_ami.id
+  instance_type          = var.fe_instance_type
+  subnet_id              = aws_subnet.frontend_private_subnet03.id
+  iam_instance_profile   = aws_iam_instance_profile.session_manager_profile.name
   vpc_security_group_ids = [aws_security_group.session_manager_sg.id]
 
   tags = {

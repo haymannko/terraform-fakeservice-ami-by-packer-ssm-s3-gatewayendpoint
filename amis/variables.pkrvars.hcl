@@ -1,2 +1,2 @@
 owner = "hc"
-aws_region = "ap-southeast-1"
+aws_region = "ap-northeast-3"

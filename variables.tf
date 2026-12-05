@@ -1,6 +1,6 @@
 variable "region" {
   description = "The region where the resources are created."
-  default     = "ap-southeast-1"
+  default     = "ap-northeast-3"
 }
 
 #############################################################
@@ -34,5 +34,5 @@ variable "frontend_private_subnet_cidr" {
 
 variable "fe_instance_type" {
   description = "Specifies the AWS instance type."
-  default     = "t2.micro"
+  default     = "t3.micro"
 }
