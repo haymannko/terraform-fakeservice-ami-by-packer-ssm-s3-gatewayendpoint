@@ -1,3 +1,25 @@
+output "instance01_private_ip" {
+  description = "Private IP address of the EC2 instance"
+  value       = aws_instance.frontend_private_instance01.private_ip
+}
+
+output "instance02_private_ip" {
+  description = "Private IP address of the EC2 instance"
+  value       = aws_instance.frontend_private_instance02.private_ip
+}
+
+output "instance03_private_ip" {
+  description = "Private IP address of the EC2 instance"
+  value       = aws_instance.frontend_private_instance03.private_ip
+}
+
+output "route53" {
+  value = aws_route53_record.profile.fqdn
+}
+
+output "route53_records" {
+  value = aws_route53_record.profile.records
+}
 #############################################################
 # Outputs for Session Manager Resources
 #############################################################

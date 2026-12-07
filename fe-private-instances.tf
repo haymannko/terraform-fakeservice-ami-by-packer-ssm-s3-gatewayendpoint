@@ -1,27 +1,27 @@
-data "aws_ami" "fe_private_instance1_ami" {
-  # most_recent = true
-  owners = ["730335566159"] # Owned by sai
+# data "aws_ami" "fe_private_instance1_ami" {
+#   # most_recent = true
+#   owners = ["730335566159"] # Owned by sai
 
-  filter {
-    name   = "image-id" # name / image-id
-    values = ["ami-02e2eb500eef8a2ec"]
-  }
+#   filter {
+#     name   = "image-id" # name / image-id
+#     values = ["ami-02e2eb500eef8a2ec"]
+#   }
 
-  filter {
-    name   = "root-device-type"
-    values = ["ebs"]
-  }
+#   filter {
+#     name   = "root-device-type"
+#     values = ["ebs"]
+#   }
 
-  filter {
-    name   = "virtualization-type"
-    values = ["hvm"]
-  }
+#   filter {
+#     name   = "virtualization-type"
+#     values = ["hvm"]
+#   }
 
-  filter {
-    name   = "state"
-    values = ["available"]
-  }
-}
+#   filter {
+#     name   = "state"
+#     values = ["available"]
+#   }
+# }
 
 
 #############################################################
@@ -29,7 +29,7 @@ data "aws_ami" "fe_private_instance1_ami" {
 #############################################################
 
 resource "aws_instance" "frontend_private_instance01" {
-  ami                    = data.aws_ami.fe_private_instance1_ami.id
+  ami                    = "ami-0b28ad22ca93fbf1f" # data.aws_ami.fe_private_instance1_ami
   instance_type          = var.fe_instance_type
   subnet_id              = aws_subnet.frontend_private_subnet01.id
   iam_instance_profile   = aws_iam_instance_profile.session_manager_profile.name
@@ -117,7 +117,7 @@ data "aws_ami" "fe_private_instance2_ami" {
 }
 
 resource "aws_instance" "frontend_private_instance02" {
-  ami                    = data.aws_ami.fe_private_instance2_ami.id
+  ami                    = "ami-03ec10ff559b7c594"  # data.aws_ami.fe_private_instance2_ami
   instance_type          = var.fe_instance_type
   subnet_id              = aws_subnet.frontend_private_subnet02.id
   iam_instance_profile   = aws_iam_instance_profile.session_manager_profile.name
@@ -160,7 +160,7 @@ data "aws_ami" "fe_private_instance3_ami" {
 
 
 resource "aws_instance" "frontend_private_instance03" {
-  ami                    = data.aws_ami.fe_private_instance3_ami.id
+  ami                    = "ami-0e1b0c5d3a027cdf7" # data.aws_ami.fe_private_instance3_ami
   instance_type          = var.fe_instance_type
   subnet_id              = aws_subnet.frontend_private_subnet03.id
   iam_instance_profile   = aws_iam_instance_profile.session_manager_profile.name

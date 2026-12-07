@@ -57,6 +57,37 @@ resource "aws_security_group" "session_manager_sg" {
   }
 }
 
+resource "aws_vpc_security_group_ingress_rule" "custom_tcp_ingress" {
+  for_each = toset(["9091", "9092", "9093"])
+  security_group_id = aws_security_group.session_manager_sg.id
+  cidr_ipv4         = "0.0.0.0/0"
+  from_port         = tonumber(each.value)
+  to_port           = tonumber(each.value)
+  ip_protocol       = "tcp"
+  description       = "Allow inbound TCP traffic on port ${each.value}"
+
+  tags = {
+    Name        = "${var.frontend_prefix}-ingress-port ${each.value}"
+    environment = var.frontend_environment
+  }
+}
+
+resource "aws_vpc_security_group_egress_rule" "custom_tcp_egress" {
+  for_each = toset(["9091", "9092", "9093"])
+
+  security_group_id = aws_security_group.session_manager_sg.id
+  cidr_ipv4         = "0.0.0.0/0"
+  from_port         = tonumber(each.value)
+  to_port           = tonumber(each.value)
+  ip_protocol       = "tcp"
+  description       = "Allow outbound TCP on port ${each.value}"
+
+  tags = {
+    Name        = "${var.frontend_prefix}-egress-${each.value}"
+    environment = var.frontend_environment
+  }
+}
+
 # Egress rule for HTTPS traffic to VPC endpoints (Session Manager)
 resource "aws_vpc_security_group_egress_rule" "session_manager_https_egress" {
   security_group_id = aws_security_group.session_manager_sg.id
