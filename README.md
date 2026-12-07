@@ -1,4 +1,4 @@
-# AMI by packer + AWS SSM Session Manager + S3 Gateway Endpoint Demo + Private Route 53
+# AMI by packer + AWS SSM Session Manager + S3 Gateway Endpoint Demo + Route 53 Private Hosted Zone
 
 ## Overview
 
@@ -152,7 +152,7 @@ This project provides a complete infrastructure-as-code solution for:
   - Amazon Linux 2 with pre-installed SSM Agent
   - Alternative Linux distribution example
 
-### Private Route 53
+### Route 53 Private Hosted Zone
   - Hosted Zone(`aws_route53_zone.main`)
   - Profile Record(`aws_route53_record.profile`)
   - Account Record(`aws_route53_record.account`)
