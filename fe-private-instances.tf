@@ -1,27 +1,27 @@
-# data "aws_ami" "fe_private_instance1_ami" {
-#   # most_recent = true
-#   owners = ["730335566159"] # Owned by sai
+data "aws_ami" "fe_private_instance1_ami" {
+  # most_recent = true
+  owners = ["730335566159"] # Owned by sai
 
-#   filter {
-#     name   = "image-id" # name / image-id
-#     values = ["ami-02e2eb500eef8a2ec"]
-#   }
+  filter {
+    name   = "image-id" # name / image-id
+    values = ["ami-0b28ad22ca93fbf1f"]
+  }
 
-#   filter {
-#     name   = "root-device-type"
-#     values = ["ebs"]
-#   }
+  filter {
+    name   = "root-device-type"
+    values = ["ebs"]
+  }
 
-#   filter {
-#     name   = "virtualization-type"
-#     values = ["hvm"]
-#   }
+  filter {
+    name   = "virtualization-type"
+    values = ["hvm"]
+  }
 
-#   filter {
-#     name   = "state"
-#     values = ["available"]
-#   }
-# }
+  filter {
+    name   = "state"
+    values = ["available"]
+  }
+}
 
 
 #############################################################
@@ -29,7 +29,7 @@
 #############################################################
 
 resource "aws_instance" "frontend_private_instance01" {
-  ami                    = "ami-0b28ad22ca93fbf1f" # data.aws_ami.fe_private_instance1_ami
+  ami                    = data.aws_ami.fe_private_instance1_ami.id
   instance_type          = var.fe_instance_type
   subnet_id              = aws_subnet.frontend_private_subnet01.id
   iam_instance_profile   = aws_iam_instance_profile.session_manager_profile.name
@@ -92,12 +92,12 @@ EOF
 #############################################################
 
 data "aws_ami" "fe_private_instance2_ami" {
-  most_recent = true
-  owners      = ["099720109477"] # Canonical
+  # most_recent = true
+  owners = ["730335566159"] # Owned by sai
 
   filter {
-    name   = "name" # name / image-id
-    values = ["ubuntu/images/hvm-ssd-gp3/ubuntu-noble-24.04-amd64-server-*"]
+    name   = "image-id" # name / image-id
+    values = ["ami-03ec10ff559b7c594"]
   }
 
   filter {
@@ -117,7 +117,7 @@ data "aws_ami" "fe_private_instance2_ami" {
 }
 
 resource "aws_instance" "frontend_private_instance02" {
-  ami                    = "ami-03ec10ff559b7c594"  # data.aws_ami.fe_private_instance2_ami
+  ami                    = data.aws_ami.fe_private_instance2_ami.id
   instance_type          = var.fe_instance_type
   subnet_id              = aws_subnet.frontend_private_subnet02.id
   iam_instance_profile   = aws_iam_instance_profile.session_manager_profile.name
@@ -133,13 +133,12 @@ resource "aws_instance" "frontend_private_instance02" {
 # Frontend Private Instance 03
 #############################################################
 data "aws_ami" "fe_private_instance3_ami" {
-
-  most_recent = true
-  owners      = ["amazon"]
+  # most_recent = true
+  owners = ["730335566159"] # Owned by sai
 
   filter {
-    name   = "name"
-    values = ["amzn2-ami-hvm-2.0*-x86_64-gp2"]
+    name   = "image-id" # name / image-id
+    values = ["ami-0988624f3579477f2"]
   }
 
   filter {
@@ -159,8 +158,9 @@ data "aws_ami" "fe_private_instance3_ami" {
 }
 
 
+
 resource "aws_instance" "frontend_private_instance03" {
-  ami                    = "ami-0e1b0c5d3a027cdf7" # data.aws_ami.fe_private_instance3_ami
+  ami                    = data.aws_ami.fe_private_instance3_ami.id
   instance_type          = var.fe_instance_type
   subnet_id              = aws_subnet.frontend_private_subnet03.id
   iam_instance_profile   = aws_iam_instance_profile.session_manager_profile.name
